@@ -288,6 +288,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .acao--destaque .acao__icone svg { fill: #17140d; }
 
+/* Botão "Copiar Pix" (é um <button>, não um link) */
+button.acao { background: none; border: 0; padding: 0; color: var(--texto-suave); }
+.acao--copiado { color: var(--ouro-texto) !important; }
+.acao--copiado .acao__icone { border-color: var(--ouro); }
+
 .acao:hover .acao__icone { border-color: var(--ouro); transform: translateY(-2px); }
 .acao:active .acao__icone { transform: scale(0.92); }
 
