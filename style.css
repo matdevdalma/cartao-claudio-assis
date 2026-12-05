@@ -1,103 +1,236 @@
 /* =========================================================
-   1. VARIÁVEIS — mude as cores do cartão inteiro aqui
+   1. CORES — modo escuro (padrão) e modo claro
+   Para mudar o dourado, mexa em --ouro e --ouro-claro.
    ========================================================= */
-:root {
-  --azul-claro: #6ec3e0;
-  --azul-medio: #3a9bc4;
-  --azul-escuro: #1f3b57;
-  --grafite: #2b2f36;
-  --cinza: #6b7280;
-  --cinza-claro: #eef3f7;
-  --branco: #ffffff;
-  --verde-whats: #25d366;
+:root,
+[data-theme="dark"] {
+  --fundo-pagina: #060708;
+  --cartao: #0e0f12;
+  --superficie: #16181d;
+  --texto: #f4efe4;
+  --texto-suave: #a19c92;
+  --linha: rgba(232, 207, 149, 0.14);
+  --ouro: #c9a45c;
+  --ouro-claro: #ecd6a0;
+  --ouro-texto: #d9b874;
+  --brilho-topo: rgba(201, 164, 92, 0.22);
+  --sombra: 0 20px 60px rgba(0, 0, 0, 0.55);
+  --vidro: rgba(255, 255, 255, 0.06);
+  color-scheme: dark;
+}
 
-  --raio: 14px;
-  --sombra: 0 6px 24px rgba(31, 59, 87, 0.10);
+[data-theme="light"] {
+  --fundo-pagina: #e7e1d5;
+  --cartao: #fbf8f2;
+  --superficie: #f2ece1;
+  --texto: #1a1a1d;
+  --texto-suave: #6b665d;
+  --linha: rgba(138, 106, 43, 0.18);
+  --ouro: #b38b45;
+  --ouro-claro: #d9bb7c;
+  --ouro-texto: #8a6a2b;
+  --brilho-topo: rgba(201, 164, 92, 0.28);
+  --sombra: 0 20px 60px rgba(80, 60, 20, 0.15);
+  --vidro: rgba(255, 255, 255, 0.6);
+  color-scheme: light;
+}
+
+:root {
+  --gradiente-ouro: linear-gradient(135deg, var(--ouro-claro), var(--ouro) 55%, #9c7a3c);
+  --raio: 18px;
+  --fonte-titulo: "Cormorant Garamond", Georgia, serif;
+  --fonte-texto: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 /* =========================================================
-   2. BASE — zera margens e define a fonte
+   2. BASE
    ========================================================= */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  background: var(--cinza-claro);
-  color: var(--grafite);
-  line-height: 1.5;
+  font-family: var(--fonte-texto);
+  background: var(--fundo-pagina);
+  color: var(--texto);
+  line-height: 1.55;
   display: flex;
   justify-content: center;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.4s, color 0.4s;
 }
 
 a { color: inherit; text-decoration: none; }
 ul { list-style: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
 
-/* O cartão tem largura de celular, mesmo no computador */
+/* Largura de celular, mesmo no computador */
 .cartao {
   width: 100%;
   max-width: 440px;
   min-height: 100vh;
-  background: var(--branco);
-  box-shadow: var(--sombra);
+  background: var(--cartao);
+  position: relative;
+  overflow: hidden;
+  transition: background 0.4s;
+}
+
+@media (min-width: 520px) {
+  body { padding: 40px 0; }
+  .cartao {
+    min-height: auto;
+    border-radius: 28px;
+    box-shadow: var(--sombra);
+    border: 1px solid var(--linha);
+  }
 }
 
 /* =========================================================
-   3. TOPO — degradê, curva, foto e nome
+   3. TOPO — brilho dourado, chaves, foto e nome
    ========================================================= */
 .topo {
   position: relative;
   text-align: center;
-  padding-bottom: 8px;
+  padding: 22px 24px 8px;
 }
 
-.topo__fundo {
-  position: relative;
-  height: 170px;
-  background: linear-gradient(180deg, var(--azul-medio), var(--azul-claro));
-}
-
-.topo__curva {
+/* Brilho dourado suave atrás da foto */
+.topo::before {
+  content: "";
   position: absolute;
-  bottom: -1px;
-  left: 0;
-  width: 100%;
-  height: 60px;
+  inset: -120px -60px auto;
+  height: 380px;
+  background: radial-gradient(closest-side, var(--brilho-topo), transparent);
+  pointer-events: none;
 }
 
-.topo__foto {
+/* ---- Chaves (idioma e tema) ---- */
+.chaves {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 26px;
+}
+
+.idioma {
+  display: flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--vidro);
+  border: 1px solid var(--linha);
+  backdrop-filter: blur(10px);
+}
+
+.idioma button {
+  border: 0;
+  background: none;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--texto-suave);
+  transition: background 0.25s, color 0.25s;
+}
+
+.idioma button[aria-pressed="true"] {
+  background: var(--gradiente-ouro);
+  color: #17140d;
+}
+
+.tema {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--linha);
+  background: var(--vidro);
+  backdrop-filter: blur(10px);
+  display: grid;
+  place-items: center;
+  transition: transform 0.3s;
+}
+
+.tema:active { transform: rotate(40deg) scale(0.92); }
+
+.tema svg {
+  grid-area: 1 / 1;
+  width: 18px;
+  height: 18px;
+  fill: var(--ouro-texto);
+  stroke: var(--ouro-texto);
+  transition: opacity 0.3s, transform 0.4s;
+}
+
+.tema__lua { stroke: none; }
+
+/* No escuro mostra o sol (para ir ao claro); no claro mostra a lua */
+[data-theme="dark"] .tema__lua  { opacity: 0; transform: rotate(-90deg) scale(0.5); }
+[data-theme="light"] .tema__sol { opacity: 0; transform: rotate(90deg) scale(0.5); }
+
+/* ---- Foto com moldura dourada ---- */
+.foto {
+  position: relative;
   width: 132px;
   height: 132px;
+  margin: 0 auto;
+  padding: 3px;
+  border-radius: 50%;
+  background: var(--gradiente-ouro);
+  box-shadow: 0 10px 40px rgba(201, 164, 92, 0.25);
+}
+
+.foto__img {
+  width: 100%;
+  height: 100%;
   border-radius: 50%;
   object-fit: cover;
-  border: 6px solid var(--branco);
-  box-shadow: var(--sombra);
-  margin-top: -90px;           /* faz a foto "subir" sobre o degradê */
-  position: relative;
-  background: var(--cinza-claro);
+  border: 4px solid var(--cartao);
+  background: var(--superficie);
+  display: block;
 }
 
 /* Aparece só se foto.jpg não existir */
-.topo__foto--iniciais {
-  display: inline-flex;
+.foto__img--iniciais {
+  display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 2.6rem;
-  font-weight: 700;
-  color: var(--azul-escuro);
+  font-family: var(--fonte-titulo);
+  font-size: 3rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--ouro-texto);
+}
+
+.topo__cargo {
+  position: relative;
+  margin-top: 22px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  color: var(--ouro-texto);
 }
 
 .topo__nome {
-  font-size: 1.75rem;
-  font-weight: 700;
-  color: var(--azul-escuro);
-  margin-top: 12px;
-  letter-spacing: -0.5px;
+  position: relative;
+  font-family: var(--fonte-titulo);
+  font-size: 2.6rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.5px;
+  margin-top: 4px;
 }
 
-.topo__subtitulo {
-  color: var(--cinza);
-  font-size: 0.95rem;
+.topo__local {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 0.88rem;
+  color: var(--texto-suave);
 }
+
+.topo__local svg { width: 14px; height: 14px; fill: var(--ouro); }
 
 /* =========================================================
    4. BOTÕES DE AÇÃO
@@ -105,89 +238,116 @@ ul { list-style: none; }
 .acoes {
   display: flex;
   justify-content: center;
-  gap: 28px;
-  padding: 20px 16px 8px;
+  gap: 30px;
+  padding: 26px 16px 10px;
 }
 
 .acao {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  font-size: 0.8rem;
-  color: var(--cinza);
+  gap: 8px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  color: var(--texto-suave);
 }
 
 .acao__icone {
-  width: 56px;
-  height: 56px;
+  width: 58px;
+  height: 58px;
   border-radius: 50%;
-  background: var(--branco);
-  box-shadow: var(--sombra);
+  border: 1px solid var(--linha);
+  background: var(--superficie);
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.15s;
+  transition: transform 0.2s, border-color 0.2s;
 }
 
-.acao__icone svg { width: 24px; height: 24px; fill: var(--azul-escuro); }
+.acao__icone svg { width: 22px; height: 22px; fill: var(--ouro-texto); }
 
-.acao--destaque .acao__icone { background: var(--verde-whats); }
-.acao--destaque .acao__icone svg { fill: var(--branco); }
+.acao--destaque .acao__icone {
+  border: 0;
+  background: var(--gradiente-ouro);
+  box-shadow: 0 8px 24px rgba(201, 164, 92, 0.35);
+}
+.acao--destaque .acao__icone svg { fill: #17140d; }
 
+.acao:hover .acao__icone { border-color: var(--ouro); transform: translateY(-2px); }
 .acao:active .acao__icone { transform: scale(0.92); }
 
 /* =========================================================
    5. BLOCOS DE CONTEÚDO
    ========================================================= */
 .bloco {
-  padding: 18px 28px;
+  padding: 20px 26px;
   text-align: center;
 }
 
+/* Título com filetes dourados dos dois lados */
 .bloco__titulo {
-  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+  font-size: 0.7rem;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 2px;
-  color: var(--azul-medio);
-  margin-bottom: 14px;
+  letter-spacing: 4px;
+  color: var(--ouro-texto);
 }
+
+.bloco__titulo::before,
+.bloco__titulo::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--ouro));
+  opacity: 0.6;
+}
+.bloco__titulo::after { background: linear-gradient(90deg, var(--ouro), transparent); }
 
 .apresentacao {
-  color: var(--cinza);
-  font-size: 1rem;
+  font-family: var(--fonte-titulo);
+  font-size: 1.3rem;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--texto);
+  opacity: 0.9;
 }
 
-/* Lista de serviços */
+/* Lista de serviços com divisórias finas */
 .servicos {
   text-align: left;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  background: var(--superficie);
+  overflow: hidden;
 }
 
 .servicos li {
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 12px 14px;
-  background: var(--cinza-claro);
-  border-radius: var(--raio);
-  font-size: 0.95rem;
+  padding: 15px 18px;
+  font-size: 0.92rem;
 }
+
+.servicos li + li { border-top: 1px solid var(--linha); }
 
 .servicos svg {
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
   flex-shrink: 0;
-  fill: var(--azul-medio);
+  fill: var(--ouro);
 }
 
-/* Diferenciais em cards: 2 lado a lado */
+/* Diferenciais: 2 cards lado a lado */
 .diferenciais {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: 12px;
 }
 
 .dif {
@@ -195,66 +355,121 @@ ul { list-style: none; }
   flex-direction: column;
   align-items: center;
   gap: 2px;
-  padding: 16px 10px;
-  background: var(--cinza-claro);
+  padding: 20px 10px 18px;
+  background: var(--superficie);
+  border: 1px solid var(--linha);
   border-radius: var(--raio);
 }
 
-.dif strong {
-  font-size: 0.95rem;
-  color: var(--azul-escuro);
-}
+.dif strong { font-size: 0.95rem; font-weight: 600; }
 
 .dif span:last-child {
-  font-size: 0.8rem;
-  color: var(--cinza);
+  font-size: 0.78rem;
+  color: var(--texto-suave);
 }
 
 .dif__icone {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  background: var(--branco);
+  border: 1px solid var(--linha);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
-.dif__icone svg { width: 22px; height: 22px; fill: var(--azul-medio); }
-
+.dif__icone svg { width: 20px; height: 20px; fill: var(--ouro); }
 
 /* =========================================================
    6. RODAPÉ
    ========================================================= */
 .rodape {
-  margin: 12px 20px 28px;
-  padding: 22px;
+  margin: 14px 22px 10px;
+  padding: 26px 22px 22px;
   border-radius: var(--raio);
-  box-shadow: var(--sombra);
+  border: 1px solid var(--linha);
+  background:
+    radial-gradient(120% 80% at 50% 0%, var(--brilho-topo), transparent 70%),
+    var(--superficie);
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 6px;
 }
 
 .rodape__rotulo {
-  font-size: 0.8rem;
-  color: var(--cinza);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  color: var(--ouro-texto);
 }
 
 .rodape__telefone {
-  font-size: 1.3rem;
-  font-weight: 700;
-  color: var(--azul-escuro);
+  font-family: var(--fonte-titulo);
+  font-size: 1.9rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+  font-variant-numeric: lining-nums;
 }
 
 .botao-whats {
   width: 100%;
-  padding: 14px;
-  border-radius: var(--raio);
-  background: var(--verde-whats);
-  color: var(--branco);
-  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--gradiente-ouro);
+  color: #17140d;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.3px;
+  box-shadow: 0 10px 28px rgba(201, 164, 92, 0.3);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.botao-whats svg { width: 20px; height: 20px; fill: currentColor; }
+.botao-whats:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(201, 164, 92, 0.4); }
+.botao-whats:active { transform: scale(0.98); }
+
+.assinatura {
+  text-align: center;
+  padding: 18px 0 26px;
+  font-size: 0.68rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+  opacity: 0.6;
+}
+
+/* =========================================================
+   7. FOCO DO TECLADO E ENTRADA SUAVE
+   ========================================================= */
+:focus-visible {
+  outline: 2px solid var(--ouro);
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+
+.topo, .acoes, .bloco, .rodape {
+  animation: subir 0.7s cubic-bezier(.2, .8, .2, 1) both;
+}
+.acoes { animation-delay: 0.08s; }
+.bloco:nth-of-type(1) { animation-delay: 0.14s; }
+.bloco:nth-of-type(2) { animation-delay: 0.2s; }
+.bloco:nth-of-type(3) { animation-delay: 0.26s; }
+.rodape { animation-delay: 0.32s; }
+
+@keyframes subir {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
 }
