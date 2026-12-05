@@ -111,8 +111,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
   margin-bottom: 26px;
 }
 
-.idioma {
+/* Duas chaves iguais: bandeiras (esquerda) e sol/lua (direita) */
+.chave {
   display: flex;
+  gap: 2px;
   padding: 3px;
   border-radius: 999px;
   background: var(--vidro);
@@ -120,51 +122,46 @@ button { font: inherit; color: inherit; cursor: pointer; }
   backdrop-filter: blur(10px);
 }
 
-.idioma button {
+.chave button {
   border: 0;
   background: none;
-  padding: 6px 13px;
+  width: 40px;
+  height: 30px;
   border-radius: 999px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  color: var(--texto-suave);
-  transition: background 0.25s, color 0.25s;
-}
-
-.idioma button[aria-pressed="true"] {
-  background: var(--gradiente-ouro);
-  color: #17140d;
-}
-
-.tema {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  border: 1px solid var(--linha);
-  background: var(--vidro);
-  backdrop-filter: blur(10px);
   display: grid;
   place-items: center;
-  transition: transform 0.3s;
+  transition: background 0.25s, transform 0.2s;
 }
 
-.tema:active { transform: rotate(40deg) scale(0.92); }
+.chave button[aria-pressed="true"] { background: var(--gradiente-ouro); }
+.chave button:active { transform: scale(0.92); }
 
-.tema svg {
-  grid-area: 1 / 1;
-  width: 18px;
-  height: 18px;
-  fill: var(--ouro-texto);
-  stroke: var(--ouro-texto);
-  transition: opacity 0.3s, transform 0.4s;
+/* Bandeiras: a escolhida fica nítida, a outra fica apagadinha */
+.bandeira {
+  width: 22px;
+  height: 15px;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
+  opacity: 0.45;
+  filter: saturate(0.4);
+  transition: opacity 0.25s, filter 0.25s;
 }
 
-.tema__lua { stroke: none; }
+.chave button[aria-pressed="true"] .bandeira,
+.chave button:hover .bandeira { opacity: 1; filter: none; }
 
-/* No escuro mostra o sol (para ir ao claro); no claro mostra a lua */
-[data-theme="dark"] .tema__lua  { opacity: 0; transform: rotate(-90deg) scale(0.5); }
-[data-theme="light"] .tema__sol { opacity: 0; transform: rotate(90deg) scale(0.5); }
+/* Sol e lua */
+.tema__icone {
+  width: 16px;
+  height: 16px;
+  fill: var(--texto-suave);
+  transition: fill 0.25s;
+}
+
+.tema__icone--sol { stroke: var(--texto-suave); transition: fill 0.25s, stroke 0.25s; }
+
+.chave button[aria-pressed="true"] .tema__icone { fill: #17140d; stroke: #17140d; }
+.chave button[aria-pressed="true"] .tema__icone:not(.tema__icone--sol) { stroke: none; }
 
 /* ---- Foto com moldura dourada ---- */
 .foto {

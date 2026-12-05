@@ -29,17 +29,35 @@
     <header class="topo">
 
       <div class="chaves">
-        <div class="idioma" role="group" aria-label="Idioma / Language">
-          <button type="button" data-lang="pt" aria-pressed="true">PT</button>
-          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <!-- Idioma: bandeira do Brasil e dos EUA -->
+        <div class="chave" role="group" aria-label="Idioma / Language">
+          <button type="button" data-lang="pt" aria-pressed="true" aria-label="Português" title="Português">
+            <svg class="bandeira" viewBox="0 0 28 20" aria-hidden="true">
+              <rect width="28" height="20" fill="#009c3b"/>
+              <path d="M14 2.6 25.4 10 14 17.4 2.6 10z" fill="#ffdf00"/>
+              <circle cx="14" cy="10" r="4.7" fill="#002776"/>
+              <path d="M9.4 9.2a11 11 0 0 1 9.3 2.2" stroke="#fff" stroke-width="1" fill="none"/>
+            </svg>
+          </button>
+          <button type="button" data-lang="en" aria-pressed="false" aria-label="English" title="English">
+            <svg class="bandeira" viewBox="0 0 28 20" aria-hidden="true">
+              <rect width="28" height="20" fill="#fff"/>
+              <path d="M0 0h28v1.54H0zM0 3.08h28v1.54H0zM0 6.15h28v1.54H0zM0 9.23h28v1.54H0zM0 12.31h28v1.54H0zM0 15.38h28v1.54H0zM0 18.46h28V20H0z" fill="#b22234"/>
+              <rect width="12" height="10.77" fill="#3c3b6e"/>
+              <g fill="#fff"><circle cx="2" cy="2" r=".6"/><circle cx="6" cy="2" r=".6"/><circle cx="10" cy="2" r=".6"/><circle cx="4" cy="4.4" r=".6"/><circle cx="8" cy="4.4" r=".6"/><circle cx="2" cy="6.8" r=".6"/><circle cx="6" cy="6.8" r=".6"/><circle cx="10" cy="6.8" r=".6"/><circle cx="4" cy="9.1" r=".6"/><circle cx="8" cy="9.1" r=".6"/></g>
+            </svg>
+          </button>
         </div>
 
-        <button type="button" class="tema" id="tema" aria-label="Alternar modo claro/escuro">
-          <!-- lua (aparece no modo claro) -->
-          <svg class="tema__lua" viewBox="0 0 24 24"><path d="M21 14.5A9 9 0 0 1 9.5 3a9 9 0 1 0 11.5 11.5z"/></svg>
-          <!-- sol (aparece no modo escuro) -->
-          <svg class="tema__sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke-width="1.8" stroke-linecap="round"/></svg>
-        </button>
+        <!-- Tema: sol (claro) e lua (escuro), lado a lado -->
+        <div class="chave" role="group" aria-label="Tema / Theme">
+          <button type="button" data-tema="light" aria-pressed="false" aria-label="Modo claro" title="Modo claro">
+            <svg class="tema__icone tema__icone--sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+          <button type="button" data-tema="dark" aria-pressed="true" aria-label="Modo escuro" title="Modo escuro">
+            <svg class="tema__icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14.5A9 9 0 0 1 9.5 3a9 9 0 1 0 11.5 11.5z"/></svg>
+          </button>
+        </div>
       </div>
 
       <!-- Moldura dourada. Troque foto.jpg pela foto (quadrada, de preferência) -->

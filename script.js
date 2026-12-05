@@ -26,8 +26,8 @@ const TEXTOS = {
     orcamento: 'Pedir orçamento no WhatsApp',
     whats: 'Olá! Gostaria de um orçamento.',
     titulo: 'Claudio Assis | Motorista Executivo',
-    temaClaro: 'Ativar modo claro',
-    temaEscuro: 'Ativar modo escuro'
+    temaClaro: 'Modo claro',
+    temaEscuro: 'Modo escuro'
   },
   en: {
     cargo: 'Executive Driver',
@@ -50,13 +50,13 @@ const TEXTOS = {
     orcamento: 'Get a quote on WhatsApp',
     whats: "Hello! I'd like a quote.",
     titulo: 'Claudio Assis | Executive Driver',
-    temaClaro: 'Switch to light mode',
-    temaEscuro: 'Switch to dark mode'
+    temaClaro: 'Light mode',
+    temaEscuro: 'Dark mode'
   }
 };
 
 const raiz = document.documentElement;
-const botaoTema = document.getElementById('tema');
+const botoesTema = document.querySelectorAll('[data-tema]');
 const botoesIdioma = document.querySelectorAll('[data-lang]');
 const corBarra = document.querySelector('meta[name="theme-color"]');
 let idioma = 'pt';
@@ -65,15 +65,18 @@ let idioma = 'pt';
 function aplicarTema(tema) {
   raiz.dataset.theme = tema;
   corBarra.content = tema === 'dark' ? '#0b0c0f' : '#f6f2ea';
-  botaoTema.setAttribute('aria-label',
-    tema === 'dark' ? TEXTOS[idioma].temaClaro : TEXTOS[idioma].temaEscuro);
+  botoesTema.forEach(b => {
+    b.setAttribute('aria-pressed', b.dataset.tema === tema);
+    const rotulo = b.dataset.tema === 'light' ? TEXTOS[idioma].temaClaro : TEXTOS[idioma].temaEscuro;
+    b.setAttribute('aria-label', rotulo);
+    b.title = rotulo;
+  });
 }
 
-botaoTema.addEventListener('click', () => {
-  const novo = raiz.dataset.theme === 'dark' ? 'light' : 'dark';
-  localStorage.setItem('tema', novo);
-  aplicarTema(novo);
-});
+botoesTema.forEach(b => b.addEventListener('click', () => {
+  localStorage.setItem('tema', b.dataset.tema);
+  aplicarTema(b.dataset.tema);
+}));
 
 /* ---------- Idioma ---------- */
 function aplicarIdioma(lang) {
