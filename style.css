@@ -16,6 +16,7 @@
   --brilho-topo: rgba(201, 164, 92, 0.22);
   --sombra: 0 20px 60px rgba(0, 0, 0, 0.55);
   --vidro: rgba(255, 255, 255, 0.06);
+  --pontos: rgba(201, 164, 92, 0.16);
   color-scheme: dark;
 }
 
@@ -32,6 +33,7 @@
   --brilho-topo: rgba(201, 164, 92, 0.28);
   --sombra: 0 20px 60px rgba(80, 60, 20, 0.15);
   --vidro: rgba(255, 255, 255, 0.6);
+  --pontos: rgba(138, 106, 43, 0.22);
   color-scheme: light;
 }
 
@@ -49,7 +51,13 @@
 
 body {
   font-family: var(--fonte-texto);
-  background: var(--fundo-pagina);
+  /* Fundo: brilho dourado no topo + malha de pontinhos */
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 0%, var(--brilho-topo), transparent 70%),
+    radial-gradient(var(--pontos) 1px, transparent 1.5px) 0 0 / 22px 22px,
+    var(--fundo-pagina);
+  background-attachment: fixed;
+  min-height: 100vh;
   color: var(--texto);
   line-height: 1.55;
   display: flex;
@@ -71,6 +79,15 @@ button { font: inherit; color: inherit; cursor: pointer; }
   position: relative;
   overflow: hidden;
   transition: background 0.4s;
+}
+
+/* No celular o cartão ocupa a tela toda: os pontinhos vão nele */
+@media (max-width: 519px) {
+  .cartao {
+    background:
+      radial-gradient(var(--pontos) 1px, transparent 1.5px) 0 0 / 22px 22px,
+      var(--cartao);
+  }
 }
 
 @media (min-width: 520px) {
