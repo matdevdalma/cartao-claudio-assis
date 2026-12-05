@@ -258,9 +258,3 @@ ul { list-style: none; }
   color: var(--branco);
   font-weight: 600;
 }
-
-.rodape__qr {
-  width: 140px;
-  height: 140px;
-  margin-top: 8px;
-}
