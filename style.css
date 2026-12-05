@@ -289,7 +289,21 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .acao--destaque .acao__icone svg { fill: #17140d; }
 
 /* Botão "Copiar Pix" (é um <button>, não um link) */
-button.acao { background: none; border: 0; padding: 0; color: var(--texto-suave); }
+button.acao {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 0.75rem;
+  -webkit-tap-highlight-color: transparent;
+}
+button.acao:focus { outline: none; }
+button.acao:focus-visible .acao__icone { border-color: var(--ouro); }
 .acao--copiado { color: var(--ouro-texto) !important; }
 .acao--copiado .acao__icone { border-color: var(--ouro); }
 
