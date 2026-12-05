@@ -1,0 +1,266 @@
+/* =========================================================
+   1. VARIÁVEIS — mude as cores do cartão inteiro aqui
+   ========================================================= */
+:root {
+  --azul-claro: #6ec3e0;
+  --azul-medio: #3a9bc4;
+  --azul-escuro: #1f3b57;
+  --grafite: #2b2f36;
+  --cinza: #6b7280;
+  --cinza-claro: #eef3f7;
+  --branco: #ffffff;
+  --verde-whats: #25d366;
+
+  --raio: 14px;
+  --sombra: 0 6px 24px rgba(31, 59, 87, 0.10);
+}
+
+/* =========================================================
+   2. BASE — zera margens e define a fonte
+   ========================================================= */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--cinza-claro);
+  color: var(--grafite);
+  line-height: 1.5;
+  display: flex;
+  justify-content: center;
+}
+
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+/* O cartão tem largura de celular, mesmo no computador */
+.cartao {
+  width: 100%;
+  max-width: 440px;
+  min-height: 100vh;
+  background: var(--branco);
+  box-shadow: var(--sombra);
+}
+
+/* =========================================================
+   3. TOPO — degradê, curva, foto e nome
+   ========================================================= */
+.topo {
+  position: relative;
+  text-align: center;
+  padding-bottom: 8px;
+}
+
+.topo__fundo {
+  position: relative;
+  height: 170px;
+  background: linear-gradient(180deg, var(--azul-medio), var(--azul-claro));
+}
+
+.topo__curva {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 60px;
+}
+
+.topo__foto {
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 6px solid var(--branco);
+  box-shadow: var(--sombra);
+  margin-top: -90px;           /* faz a foto "subir" sobre o degradê */
+  position: relative;
+  background: var(--cinza-claro);
+}
+
+/* Aparece só se foto.jpg não existir */
+.topo__foto--iniciais {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: var(--azul-escuro);
+}
+
+.topo__nome {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--azul-escuro);
+  margin-top: 12px;
+  letter-spacing: -0.5px;
+}
+
+.topo__subtitulo {
+  color: var(--cinza);
+  font-size: 0.95rem;
+}
+
+/* =========================================================
+   4. BOTÕES DE AÇÃO
+   ========================================================= */
+.acoes {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  padding: 20px 16px 8px;
+}
+
+.acao {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--cinza);
+}
+
+.acao__icone {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--branco);
+  box-shadow: var(--sombra);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s;
+}
+
+.acao__icone svg { width: 24px; height: 24px; fill: var(--azul-escuro); }
+
+.acao--destaque .acao__icone { background: var(--verde-whats); }
+.acao--destaque .acao__icone svg { fill: var(--branco); }
+
+.acao:active .acao__icone { transform: scale(0.92); }
+
+/* =========================================================
+   5. BLOCOS DE CONTEÚDO
+   ========================================================= */
+.bloco {
+  padding: 18px 28px;
+  text-align: center;
+}
+
+.bloco__titulo {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--azul-medio);
+  margin-bottom: 14px;
+}
+
+.apresentacao {
+  color: var(--cinza);
+  font-size: 1rem;
+}
+
+/* Lista de serviços */
+.servicos {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.servicos li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  background: var(--cinza-claro);
+  border-radius: var(--raio);
+  font-size: 0.95rem;
+}
+
+.servicos svg {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  fill: var(--azul-medio);
+}
+
+/* Diferenciais em cards: 2 lado a lado */
+.diferenciais {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.dif {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 16px 10px;
+  background: var(--cinza-claro);
+  border-radius: var(--raio);
+}
+
+.dif strong {
+  font-size: 0.95rem;
+  color: var(--azul-escuro);
+}
+
+.dif span:last-child {
+  font-size: 0.8rem;
+  color: var(--cinza);
+}
+
+.dif__icone {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--branco);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6px;
+}
+
+.dif__icone svg { width: 22px; height: 22px; fill: var(--azul-medio); }
+
+
+/* =========================================================
+   6. RODAPÉ
+   ========================================================= */
+.rodape {
+  margin: 12px 20px 28px;
+  padding: 22px;
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.rodape__rotulo {
+  font-size: 0.8rem;
+  color: var(--cinza);
+}
+
+.rodape__telefone {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--azul-escuro);
+}
+
+.botao-whats {
+  width: 100%;
+  padding: 14px;
+  border-radius: var(--raio);
+  background: var(--verde-whats);
+  color: var(--branco);
+  font-weight: 600;
+}
+
+.rodape__qr {
+  width: 140px;
+  height: 140px;
+  margin-top: 8px;
+}
