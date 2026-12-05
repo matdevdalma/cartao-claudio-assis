@@ -301,6 +301,9 @@ button.acao {
   color: var(--texto-suave);
   font-size: 0.75rem;
   -webkit-tap-highlight-color: transparent;
+  max-width: 84px;
+  text-align: center;
+  line-height: 1.3;
 }
 button.acao:focus { outline: none; }
 button.acao:focus-visible .acao__icone { border-color: var(--ouro); }
